@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; margin: 0; line-height: 1.5; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+label { display: block; margin: 0.75rem 0; }
+input, select, textarea { display: block; margin-top: 0.25rem; padding: 0.45rem; max-width: 100%; }
+input[type="checkbox"] { display: inline; }
+button { padding: 0.55rem 1rem; margin-top: 0.5rem; cursor: pointer; }
+#error { border: 1px solid #b3261e; padding: 0.75rem; border-radius: 0.5rem; }
+section { margin-top: 2rem; }

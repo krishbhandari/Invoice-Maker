@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice Due-Date Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Invoice Due-Date Calculator</h1>
+      <p>Work out a Net 30 (or any term) due date that skips weekends and
+      holidays. Everything runs in this browser: no account, no server,
+      and nothing you type is stored or sent anywhere.</p>
+    </header>
+
+    <p id="error" role="alert" hidden></p>
+
+    <section aria-labelledby="calc-heading">
+      <h2 id="calc-heading">Calculate</h2>
+      <form id="calc-form">
+        <label>Invoice / issue date
+          <input id="issue-date" type="date" required>
+        </label>
+        <label>Term (days)
+          <input id="days" type="number" min="0" max="3650" step="1" value="30" required>
+        </label>
+        <label>Count days as
+          <select id="unit">
+            <option value="calendar" selected>Calendar days (Net 30 style)</option>
+            <option value="business">Business days only</option>
+          </select>
+        </label>
+        <label>If a calendar-day result lands on a weekend or holiday
+          <select id="adjust">
+            <option value="next" selected>Move to the next business day</option>
+            <option value="previous">Move to the previous business day</option>
+            <option value="none">Leave it as it falls</option>
+          </select>
+        </label>
+        <label>Early-payment discount days (optional, e.g. 10 for 2/10 Net 30)
+          <input id="discount-days" type="number" min="0" max="3650" step="1">
+        </label>
+        <label>
+          <input id="us-holidays" type="checkbox" checked>
+          Treat US federal holidays as non-business days
+        </label>
+        <label>Your own holidays / closed days (optional, one per line, YYYY-MM-DD)
+          <textarea id="custom-holidays" rows="4" placeholder="2026-12-24&#10;2026-12-31"></textarea>
+        </label>
+        <button type="submit">Calculate due date</button>
+      </form>
+    </section>
+
+    <section id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">Result</h2>
+      <p><strong>Due date:</strong> <span id="due-date"></span></p>
+      <p id="elapsed"></p>
+      <p id="discount"></p>
+      <h3>How it was worked out</h3>
+      <ul id="steps"></ul>
+    </section>
+
+    <section aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Notes</h2>
+      <ul>
+        <li>US federal holidays are used on their statutory dates. Observed
+        shifts (a Friday or Monday off when a holiday falls on a weekend)
+        are not applied, because banks and employers differ: add the day
+        you actually close to the custom list.</li>
+        <li>This is date arithmetic, not legal or financial advice. Your
+        contract terms decide what counts.</li>
+      </ul>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

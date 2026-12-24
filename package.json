@@ -1,0 +1,1 @@
+{"description":"A privacy-friendly, local-first invoice due-date calculator with business-day and holiday-aware terms.","license":"MIT","name":"invoice-due-date-calculator","private":true,"scripts":{"check":"node --check src/due-date.js && node --check src/app.js && node --test","start":"python3 -m http.server 8000","test":"node --test"},"type":"module","version":"0.1.0"}
